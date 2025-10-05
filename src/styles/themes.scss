@@ -1,0 +1,580 @@
+.body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; 
+}
+
+.geokapti-website {
+  color: #ffffff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  min-height: 100vh; // 👈 Importante
+  
+  // Background fijo que cubre toda la pantalla
+  &::before {
+    content: "";
+    position: fixed; // 👈 Fixed para que esté siempre visible
+    top: 0;
+    left: 0;
+    width: 100vw; // 👈 100% del viewport
+    height: 100vh; // 👈 100% del viewport
+    background-image: url("./front.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; // 👈 Importante para efecto parallax
+    // opacity: 0.3;
+    z-index: -1;
+    animation: backgroundMove 30s ease-in-out infinite;
+  }
+}
+
+@keyframes backgroundMove {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  25% {
+    transform: scale(1.1) translate(-2%, -2%);
+  }
+  50% {
+    transform: scale(1.05) translate(2%, 2%);
+  }
+  75% {
+    transform: scale(1.1) translate(-1%, 1%);
+  }
+}
+
+/* Navigation */
+.navbar-custom {
+  background: rgba(10, 14, 39, 0.95);
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-icon {
+  color: #a4c639;
+}
+
+.logo-text {
+  color: #ffffff;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  margin: 0;
+}
+
+.logo-highlight {
+  color: #a4c639;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+  color: #a4c639;
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid #a4c639;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+}
+
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      2px 2px at 20px 30px,
+      #eee,
+      rgba(0, 0, 0, 0)
+    ),
+    radial-gradient(2px 2px at 60px 70px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 50px 50px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 130px 80px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 90px 10px, #fff, rgba(0, 0, 0, 0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: twinkle 5s infinite;
+  opacity: 0.5;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.text-highlight {
+  color: #a4c639;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+  color: #888;
+}
+
+.satellite-visual {
+  display: flex;
+  justify-content: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.satellite-icon {
+  color: #a4c639;
+  filter: drop-shadow(0 0 20px rgba(164, 198, 57, 0.5));
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(10px);
+  }
+}
+
+/* Buttons */
+.btn-custom-primary {
+  background: #a4c639;
+  border: none;
+  padding: 0.8rem 2.5rem;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: all 0.3s;
+  color: #0a0e27;
+}
+
+.btn-custom-primary:hover {
+  background: #8fb030;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(164, 198, 57, 0.3);
+}
+
+.btn-custom-secondary {
+  background: transparent;
+  border: 2px solid #a4c639;
+  padding: 0.8rem 2.5rem;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: all 0.3s;
+  color: #a4c639;
+}
+
+.btn-custom-secondary:hover {
+  background: #a4c639;
+  color: #0a0e27;
+  transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+  padding: 5rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-icon {
+  color: #c65039;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: #888;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 1rem;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #e66e18;
+}
+
+.text-start .section-title::after {
+  left: 0;
+  transform: none;
+}
+
+/* About Section */
+.about-section {
+  background: linear-gradient(180deg, #0a0e27 0%, #141b3a 100%);
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #ccc;
+}
+
+/* Capabilities Section */
+.capabilities-section {
+  background: #0a0e27;
+}
+
+.capabilities-grid {
+  margin-top: 3rem;
+}
+
+.capability-item {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.capability-icon-wrapper {
+  width: 100px;
+  height: 100px;
+  background: #a4c639;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: all 0.3s;
+}
+
+.capability-icon-wrapper:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 10px 30px rgba(164, 198, 57, 0.4);
+}
+
+.capability-icon-wrapper svg {
+  color: #0a0e27;
+}
+
+.capability-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Satellites Section */
+.satellites-section {
+//   background: linear-gradient(180deg, #141b3a 0%, #0a0e27 100%);
+margin: 0%;
+padding: 0%;
+}
+
+.satellite-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.rotating-satellite {
+  color: #a4c639;
+  filter: drop-shadow(0 0 30px rgba(164, 198, 57, 0.5));
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.play-button {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: #a4c639;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #0a0e27;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(164, 198, 57, 0.6);
+}
+
+.satellites-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #ccc;
+  margin-bottom: 2rem;
+  background-color: rgba(62, 61, 61, 0.8) !important;
+  border-radius: 6px;
+  padding: 30px;
+  border: #0a0e27 currentColor;
+}
+
+/* High Tech Section */
+.hightech-section {
+  background: #0a0e27;
+}
+
+.hightech-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #ccc;
+  margin-bottom: 2rem;
+}
+
+.hightech-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+}
+
+.orbital-ring {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px solid #a4c639;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+.center-satellite {
+  color: #a4c639;
+  filter: drop-shadow(0 0 30px rgba(164, 198, 57, 0.5));
+  position: relative;
+  z-index: 1;
+}
+
+.play-button-large {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #a4c639;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #0a0e27;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 2;
+}
+
+.play-button-large:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(164, 198, 57, 0.6);
+}
+
+/* Contact Section */
+.contact-section {
+  background: linear-gradient(180deg, #141b3a 0%, #0a0e27 100%);
+}
+
+.contact-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-form .form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(164, 198, 57, 0.3);
+  color: #ffffff;
+  padding: 0.8rem 1rem;
+  border-radius: 4px;
+}
+
+.contact-form .form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #a4c639;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(164, 198, 57, 0.25);
+}
+
+.contact-form .form-control::placeholder {
+  color: #888;
+}
+
+/* Footer */
+.footer {
+  background: #050814;
+  padding: 3rem 0 1.5rem;
+  text-align: center;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo svg {
+  color: #a4c639;
+}
+
+.footer-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0 auto 2rem;
+  padding: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-menu a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.footer-menu a:hover {
+  color: #a4c639;
+}
+
+.copyright {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-icon {
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0e27;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(164, 198, 57, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .satellite-visual,
+  .hightech-visual {
+    margin-top: 2rem;
+  }
+}

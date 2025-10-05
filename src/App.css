@@ -1,0 +1,42 @@
+/* Forzar tema claro en toda la aplicación */
+html,
+body,
+#root {
+  background-color: transparent;
+  color: white !important;
+}
+
+/* Sobrescribir cualquier clase de Bootstrap en modo oscuro */
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] #root {
+  background-color: transparent;
+  color: white !important;
+}
+
+/* Estilos adicionales de la app */
+.App {
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  width: 50px;
+  height: 100%;
+}
+
+.navbar {
+  background-color: rgba(62, 61, 61, 0.8) !important; /* 50% opacidad */
+  color: white;
+}
+.navbar .nav-link {
+  color: white !important;
+}
+
+.navbar .nav-link:hover {
+  color: #ddd !important; /* un gris claro al pasar el mouse */
+}
